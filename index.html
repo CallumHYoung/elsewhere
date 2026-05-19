@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elsewhere — an atlas of places that do not exist</title>
+<style>
+  :root {
+    --paper: #f3ead7;
+    --paper-edge: #e6d9b8;
+    --ink: #2a1b10;
+    --ink-soft: #5a4632;
+    --ink-faint: #8a7457;
+    --water: #5d7a93;
+    --land: #c5b896;
+    --hill: #a8956d;
+    --mountain: #6e5a3c;
+    --accent: #8b3a2e;
+    --rule: #c9b990;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(180,150,90,0.10), transparent 55%),
+      radial-gradient(circle at 82% 80%, rgba(120,80,40,0.10), transparent 60%),
+      radial-gradient(circle at 50% 50%, rgba(255,250,235,0.4), transparent 70%);
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 28px 96px;
+  }
+  header.frontispiece {
+    text-align: center;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  header.frontispiece .label {
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+  header.frontispiece h1 {
+    font-family: "Didot", "Bodoni 72", "Hoefler Text", Georgia, serif;
+    font-weight: 400;
+    font-size: 38px;
+    margin: 14px 0 6px;
+    letter-spacing: 0.02em;
+  }
+  header.frontispiece .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .entry {
+    text-align: center;
+  }
+  .entry .place-no {
+    font-variant: small-caps;
+    letter-spacing: 0.2em;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .entry h2 {
+    font-family: "Didot", "Bodoni 72", "Hoefler Text", Georgia, serif;
+    font-weight: 400;
+    font-size: 54px;
+    margin: 6px 0 2px;
+    letter-spacing: 0.01em;
+  }
+  .entry .epithet {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin-bottom: 36px;
+  }
+  .ornament {
+    text-align: center;
+    color: var(--ink-faint);
+    margin: 36px 0 28px;
+    letter-spacing: 0.4em;
+    font-size: 14px;
+  }
+  .map-frame {
+    background: var(--paper);
+    border: 1px solid var(--ink-soft);
+    padding: 8px;
+    box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--ink-faint);
+    margin: 0 auto 12px;
+    width: fit-content;
+  }
+  .map-frame svg { display: block; }
+  .map-caption {
+    text-align: center;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+  }
+  .description {
+    text-align: justify;
+    hyphens: auto;
+    margin-bottom: 8px;
+  }
+  .description::first-letter {
+    font-family: "Didot", "Bodoni 72", "Hoefler Text", Georgia, serif;
+    font-size: 52px;
+    float: left;
+    line-height: 0.85;
+    padding: 6px 8px 0 0;
+    color: var(--accent);
+  }
+  .facts {
+    margin: 36px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 28px;
+    font-size: 14px;
+  }
+  .fact .k {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 10px;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .section-head {
+    font-variant: small-caps;
+    letter-spacing: 0.22em;
+    font-size: 13px;
+    color: var(--ink-faint);
+    text-align: center;
+    margin: 40px 0 14px;
+  }
+  .lexicon {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 24px;
+    max-width: 420px;
+    margin: 0 auto 12px;
+    font-size: 15px;
+  }
+  .lexicon .word {
+    font-style: italic;
+    text-align: right;
+    color: var(--ink);
+  }
+  .lexicon .gloss {
+    color: var(--ink-soft);
+  }
+  .pronunciation {
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .bestiary {
+    text-align: justify;
+    hyphens: auto;
+    font-size: 15px;
+    color: var(--ink-soft);
+    padding: 0 12px;
+  }
+  .proverb {
+    text-align: center;
+    padding: 0 16px;
+  }
+  .proverb .native {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .proverb .gloss {
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .proverb .gloss::before { content: '\201C'; }
+  .proverb .gloss::after  { content: '\201D'; }
+  .proverb .ctx {
+    color: var(--ink-faint);
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 6px;
+  }
+  .colophon {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+  .bestiary .creature-name {
+    font-style: italic;
+    color: var(--ink);
+  }
+  footer.travel {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+  button, .btn {
+    background: none;
+    border: 1px solid var(--ink-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-variant: small-caps;
+    letter-spacing: 0.18em;
+    padding: 9px 22px;
+    cursor: pointer;
+    margin: 4px 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .seed {
+    margin-top: 22px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+  .seed code {
+    font-family: "Courier New", monospace;
+    color: var(--ink-soft);
+    user-select: all;
+  }
+  .archive {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .archive .visited {
+    margin-top: 6px;
+  }
+  .archive a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--ink-faint);
+    margin: 0 4px;
+  }
+  .archive a:hover { color: var(--accent); }
+  @media (max-width: 520px) {
+    main { padding: 36px 20px 64px; }
+    .entry h2 { font-size: 40px; }
+    header.frontispiece h1 { font-size: 28px; }
+    .facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="frontispiece">
+    <div class="label">Elsewhere</div>
+    <h1>An Atlas of Places That Do Not Exist</h1>
+    <div class="subtitle">a procedural cartography &middot; refresh to discover anew</div>
+  </header>
+
+  <article id="entry" class="entry"></article>
+
+  <footer class="travel">
+    <button id="btn-new">Travel onward</button>
+    <button id="btn-copy">Copy link to this place</button>
+    <div class="seed">seed: <code id="seed-text"></code></div>
+    <div class="archive">
+      <div>places visited</div>
+      <div class="visited" id="visited"></div>
+    </div>
+  </footer>
+
+  <div class="colophon">
+    <div>&mdash; colophon &mdash;</div>
+    <div>Elsewhere was made in conversation by Callum and Claude (Opus 4.7),</div>
+    <div>on the eighteenth of May, in the year 2026.</div>
+    <div>Its lists were written by hand; its maps and languages by chance.</div>
+  </div>
+</main>
+
+<script>
+'use strict';
+
+/* ---------- seeded PRNG ---------- */
+function xmur3(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return function () {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^= h >>> 16) >>> 0;
+  };
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeRng(seed) {
+  const s = xmur3(String(seed));
+  return mulberry32(s());
+}
+function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+function pickN(rng, arr, n) {
+  const copy = arr.slice();
+  const out = [];
+  for (let i = 0; i < n && copy.length; i++) {
+    out.push(copy.splice(Math.floor(rng() * copy.length), 1)[0]);
+  }
+  return out;
+}
+function range(rng, a, b) { return a + rng() * (b - a); }
+function chance(rng, p) { return rng() < p; }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* ---------- language / phonology ---------- */
+const PHONEME_POOLS = {
+  soft:    { C: ['m','n','l','r','s','v','f','th','sh','h','y','w'], V: ['a','e','i','o','u','ai','ei','ia','io','ou'] },
+  sharp:   { C: ['k','t','p','q','x','z','tch','kr','tr','st','sk','dr'], V: ['a','i','o','u','ae','ye'] },
+  flowing: { C: ['l','m','n','r','v','w','y','rh','ll','nn'], V: ['a','e','i','o','u','ae','ee','oo','io','ua'] },
+  rough:   { C: ['k','g','d','b','gr','dr','br','th','gh','rk','rd','rg'], V: ['a','o','u','au','ou'] },
+  airy:    { C: ['h','s','sh','f','wh','th','t','l','n'], V: ['a','e','i','o','ai','ei','io','ou','ee'] }
+};
+const SYLLABLE_PATTERNS = [
+  ['CV', 'CVC', 'CV'],
+  ['CV', 'V', 'CVC'],
+  ['VC', 'CV', 'CV'],
+  ['CV', 'CV'],
+  ['CVC', 'V', 'CV'],
+  ['CV', 'CVC'],
+  ['V', 'CV', 'CVC'],
+  ['CV', 'CV', 'CV']
+];
+
+function genWord(rng, lang) {
+  const pat = pick(rng, SYLLABLE_PATTERNS);
+  let out = '';
+  for (const syl of pat) {
+    for (const ch of syl) {
+      out += pick(rng, ch === 'C' ? lang.C : lang.V);
+    }
+  }
+  return out.replace(/(.)\1{2,}/g, '$1$1');
+}
+
+function makeLanguage(rng) {
+  const styleName = pick(rng, Object.keys(PHONEME_POOLS));
+  return { style: styleName, ...PHONEME_POOLS[styleName] };
+}
+
+/* ---------- place name & epithet ---------- */
+const PLACE_PREFIXES = ['', '', '', '', 'Old ', 'New ', 'Upper ', 'Lower ', 'Far ', 'Greater '];
+const EPITHETS = [
+  'the well-walked', 'beyond the salt road', 'of the slow river', 'of seven bells',
+  'the unburied', 'the always-evening', 'half-remembered', 'where the wind turns',
+  'of the blue afternoon', 'the lighted', 'the threshold city', 'on the milk lake',
+  'the unlearned', 'kept by gulls', 'of the hollow vow', 'the unwritten',
+  'beneath the orchard', 'of the green wall', 'twice-named', 'the lender',
+  'whose stones forgive', 'of the patient bridge', 'the listening', 'the slept-upon',
+  'where the gods are small', 'first to see the sun', 'whose dogs do not bark'
+];
+
+function placeName(rng, lang) {
+  let core = cap(genWord(rng, lang));
+  if (chance(rng, 0.2)) core = pick(rng, PLACE_PREFIXES) + core;
+  return core.trim();
+}
+
+/* ---------- terrain map ---------- */
+const MAP_W = 36, MAP_H = 26, CELL = 12;
+
+function valueNoise(rng, w, h, scale) {
+  const grid = [];
+  const gw = Math.ceil(w / scale) + 2;
+  const gh = Math.ceil(h / scale) + 2;
+  const pts = [];
+  for (let i = 0; i < gw * gh; i++) pts.push(rng());
+  for (let y = 0; y < h; y++) {
+    grid.push([]);
+    for (let x = 0; x < w; x++) {
+      const gx = x / scale, gy = y / scale;
+      const x0 = Math.floor(gx), y0 = Math.floor(gy);
+      const tx = gx - x0, ty = gy - y0;
+      const sx = tx * tx * (3 - 2 * tx);
+      const sy = ty * ty * (3 - 2 * ty);
+      const a = pts[y0 * gw + x0];
+      const b = pts[y0 * gw + x0 + 1];
+      const c = pts[(y0 + 1) * gw + x0];
+      const d = pts[(y0 + 1) * gw + x0 + 1];
+      const ab = a + sx * (b - a);
+      const cd = c + sx * (d - c);
+      grid[y].push(ab + sy * (cd - ab));
+    }
+  }
+  return grid;
+}
+
+function fbm(rng, w, h) {
+  const a = valueNoise(rng, w, h, 8);
+  const b = valueNoise(rng, w, h, 4);
+  const c = valueNoise(rng, w, h, 2);
+  const out = [];
+  for (let y = 0; y < h; y++) {
+    out.push([]);
+    for (let x = 0; x < w; x++) {
+      out[y].push(a[y][x] * 0.6 + b[y][x] * 0.3 + c[y][x] * 0.1);
+    }
+  }
+  return out;
+}
+
+function buildTerrain(rng, biome) {
+  let elev = fbm(rng, MAP_W, MAP_H);
+  // bias by biome
+  const seaLevel = biome.seaLevel ?? 0.42;
+  const mountainBias = biome.mountainBias ?? 0;
+  // optionally pull center up (island) or down (basin)
+  let centerBias = 0;
+  if (biome.shape === 'island') centerBias = 0.18;
+  if (biome.shape === 'coast') centerBias = -0.05;
+  if (biome.shape === 'inland') centerBias = 0.08;
+  const cx = MAP_W / 2, cy = MAP_H / 2;
+  const maxD = Math.sqrt(cx * cx + cy * cy);
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const d = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2) / maxD;
+      let v = elev[y][x] + centerBias * (1 - d) + mountainBias * elev[y][x];
+      // edge falloff for island, gentle border for others
+      if (biome.shape === 'island') v -= d * 0.35;
+      elev[y][x] = Math.max(0, Math.min(1, v));
+    }
+  }
+  // classify
+  const cells = [];
+  for (let y = 0; y < MAP_H; y++) {
+    cells.push([]);
+    for (let x = 0; x < MAP_W; x++) {
+      const v = elev[y][x];
+      let kind;
+      if (v < seaLevel - 0.05) kind = 'deep';
+      else if (v < seaLevel) kind = 'water';
+      else if (v < seaLevel + 0.10) kind = 'shore';
+      else if (v < seaLevel + 0.22) kind = 'plain';
+      else if (v < seaLevel + 0.35) kind = 'hill';
+      else kind = 'mountain';
+      cells[y].push({ v, kind });
+    }
+  }
+  return { elev, cells, seaLevel };
+}
+
+function traceRiver(rng, terrain) {
+  const { elev, cells } = terrain;
+  // start at a random hill/mountain
+  const starts = [];
+  for (let y = 1; y < MAP_H - 1; y++)
+    for (let x = 1; x < MAP_W - 1; x++)
+      if (cells[y][x].kind === 'hill' || cells[y][x].kind === 'mountain') starts.push([x, y]);
+  if (!starts.length) return [];
+  const [sx, sy] = pick(rng, starts);
+  const path = [[sx, sy]];
+  let x = sx, y = sy;
+  const visited = new Set([sy * MAP_W + sx]);
+  for (let i = 0; i < 80; i++) {
+    let best = null, bestV = elev[y][x];
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= MAP_W || ny >= MAP_H) continue;
+      if (visited.has(ny * MAP_W + nx)) continue;
+      const v = elev[ny][nx] + rng() * 0.01;
+      if (v < bestV) { bestV = v; best = [nx, ny]; }
+    }
+    if (!best) break;
+    x = best[0]; y = best[1];
+    visited.add(y * MAP_W + x);
+    path.push([x, y]);
+    if (cells[y][x].kind === 'water' || cells[y][x].kind === 'deep') break;
+  }
+  return path;
+}
+
+function pickSettlements(rng, terrain, river) {
+  const { cells } = terrain;
+  const riverSet = new Set(river.map(([x, y]) => y * MAP_W + x));
+  const candidates = [];
+  for (let y = 2; y < MAP_H - 2; y++) {
+    for (let x = 2; x < MAP_W - 2; x++) {
+      const c = cells[y][x];
+      if (c.kind !== 'plain' && c.kind !== 'shore') continue;
+      let score = 1;
+      for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const k = cells[y+dy][x+dx].kind;
+        if (k === 'water') score += 2;
+        if (k === 'shore') score += 1;
+      }
+      if (riverSet.has(y * MAP_W + x)) score += 2;
+      candidates.push({ x, y, score });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  const out = [];
+  for (const c of candidates) {
+    if (out.length >= 4) break;
+    let ok = true;
+    for (const o of out) {
+      if (Math.abs(o.x - c.x) + Math.abs(o.y - c.y) < 6) { ok = false; break; }
+    }
+    if (ok) out.push(c);
+  }
+  return out;
+}
+
+function renderMap(rng, terrain, river, settlements, placeName) {
+  const W = MAP_W * CELL, H = MAP_H * CELL;
+  let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">`;
+  svg += `<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0,4 L4,0" stroke="#5a4632" stroke-width="0.5" opacity="0.35"/></pattern></defs>`;
+  svg += `<rect width="${W}" height="${H}" fill="#f3ead7"/>`;
+  // cells
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const c = terrain.cells[y][x];
+      let fill = null;
+      if (c.kind === 'deep') fill = '#7a96ad';
+      else if (c.kind === 'water') fill = '#9bb3c6';
+      else if (c.kind === 'shore') fill = '#e4d6ac';
+      if (fill) svg += `<rect x="${x*CELL}" y="${y*CELL}" width="${CELL}" height="${CELL}" fill="${fill}"/>`;
+    }
+  }
+  // hill / mountain hatching glyphs
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const c = terrain.cells[y][x];
+      const px = x * CELL + CELL / 2, py = y * CELL + CELL / 2;
+      if (c.kind === 'hill') {
+        svg += `<path d="M${px-4},${py+2} q4,-6 8,0" stroke="#7a6240" fill="none" stroke-width="0.8"/>`;
+      } else if (c.kind === 'mountain') {
+        svg += `<path d="M${px-5},${py+3} l3,-6 l2,3 l3,-4 l3,7 z" stroke="#4d3b22" fill="#a8956d" stroke-width="0.7" stroke-linejoin="miter"/>`;
+      } else if (c.kind === 'plain' && chance(rng, 0.06)) {
+        // a sparse little tree dot
+        svg += `<circle cx="${px}" cy="${py}" r="0.9" fill="#5d6b3e" opacity="0.5"/>`;
+      }
+    }
+  }
+  // river
+  if (river.length > 2) {
+    let d = `M${river[0][0]*CELL+CELL/2},${river[0][1]*CELL+CELL/2}`;
+    for (let i = 1; i < river.length; i++) {
+      d += ` L${river[i][0]*CELL+CELL/2},${river[i][1]*CELL+CELL/2}`;
+    }
+    svg += `<path d="${d}" stroke="#7a96ad" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>`;
+  }
+  // settlements
+  settlements.forEach((s, i) => {
+    const px = s.x * CELL + CELL / 2, py = s.y * CELL + CELL / 2;
+    if (i === 0) {
+      // capital — small star
+      svg += `<circle cx="${px}" cy="${py}" r="3.5" fill="#f3ead7" stroke="#2a1b10" stroke-width="1"/>`;
+      svg += `<circle cx="${px}" cy="${py}" r="1.4" fill="#2a1b10"/>`;
+    } else {
+      svg += `<circle cx="${px}" cy="${py}" r="2" fill="#2a1b10"/>`;
+    }
+  });
+  // compass rose
+  svg += `<g transform="translate(${W-34},28)" font-family="Didot,Georgia,serif" font-size="9" fill="#5a4632">`;
+  svg += `<circle cx="0" cy="0" r="11" fill="none" stroke="#5a4632" stroke-width="0.6"/>`;
+  svg += `<path d="M0,-10 L2,0 L0,10 L-2,0 Z" fill="#5a4632"/>`;
+  svg += `<path d="M-10,0 L0,2 L10,0 L0,-2 Z" fill="none" stroke="#5a4632" stroke-width="0.6"/>`;
+  svg += `<text x="0" y="-13" text-anchor="middle">N</text>`;
+  svg += `</g>`;
+  // border
+  svg += `<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#2a1b10" stroke-width="1"/>`;
+  // place label near capital
+  if (settlements.length) {
+    const cap = settlements[0];
+    const lx = cap.x * CELL + 8, ly = cap.y * CELL - 4;
+    svg += `<text x="${lx}" y="${ly}" font-family="Didot,Georgia,serif" font-size="11" fill="#2a1b10" font-style="italic">${placeName}</text>`;
+  }
+  svg += `</svg>`;
+  return svg;
+}
+
+/* ---------- biome & description ---------- */
+const BIOMES = [
+  { name: 'temperate coast', shape: 'coast',  seaLevel: 0.48, mountainBias: -0.05,
+    climate: 'mild, with long blue summers and brief, rain-heavy winters',
+    flora: 'salt-grass, plum orchards, and stands of low pine',
+    fauna: 'cormorants, hare, and the small striped goats kept by every household' },
+  { name: 'island archipelago', shape: 'island', seaLevel: 0.5, mountainBias: 0.05,
+    climate: 'warm by day, lantern-cool by night, with sudden squalls',
+    flora: 'palms, climbing fig, and a pale flower that opens only after rainfall',
+    fauna: 'reef fish, turtles, and the great-eyed nocturnal cats found nowhere else' },
+  { name: 'high plateau', shape: 'inland', seaLevel: 0.36, mountainBias: 0.15,
+    climate: 'thin, bright air, hot at noon, very cold at dusk',
+    flora: 'wiry shrubs, cushion plants, and the silver-leafed tea bush',
+    fauna: 'wild horses, vultures, and the dome-shelled tortoise venerated by the locals' },
+  { name: 'forested valley', shape: 'inland', seaLevel: 0.40, mountainBias: 0.10,
+    climate: 'damp and gentle, hung often with low cloud',
+    flora: 'beech, fern-floor, and the spotted mushrooms used in the harvest soup',
+    fauna: 'red deer, woodpeckers, and a long-tailed otter found in the high streams' },
+  { name: 'salt marsh', shape: 'coast', seaLevel: 0.46, mountainBias: -0.15,
+    climate: 'flat and humid; the air tastes of brine even far inland',
+    flora: 'reeds, sea-lavender, and stunted willow on the few rises',
+    fauna: 'wading birds, eels, and the slow grey mares bred to walk the tidal flats' },
+  { name: 'cold steppe', shape: 'inland', seaLevel: 0.36, mountainBias: 0.05,
+    climate: 'windy and dry, with snow that lingers in the folds of the land until spring',
+    flora: 'tough grasses, lichen, and the bitter berry the children string for necklaces',
+    fauna: 'wolf, lynx, and the long-furred sheep whose wool is the country’s only export' },
+  { name: 'desert oasis', shape: 'inland', seaLevel: 0.30, mountainBias: 0.0,
+    climate: 'arid and luminous, the heat broken only by the well-tended canals',
+    flora: 'date palms, melon vines, and the tall blue thistle considered sacred',
+    fauna: 'jerboa, falcon, and the small camels whose milk is mixed with cardamom and honey' },
+  { name: 'river delta', shape: 'coast', seaLevel: 0.44, mountainBias: -0.10,
+    climate: 'fertile and slow, with fogs that lift around mid-morning',
+    flora: 'rice, lotus, and the broad-leafed paper tree harvested every fourth year',
+    fauna: 'crane, freshwater dolphin, and the green-shelled crabs sold in baskets at dawn' }
+];
+
+const GOVERNANCE = [
+  'a council of seven elected each midsummer',
+  'a hereditary archivist whose only task is to remember decisions',
+  'no government to speak of, only customs that no one violates',
+  'an assembly that meets whenever any citizen rings the south bell',
+  'a triumvirate of a farmer, a sailor, and a child chosen by lot',
+  'a guild of teachers who rule for one year and then refuse all office for five',
+  'a single magistrate, blind by tradition, who hears each case once and only once',
+  'a rotating mayoralty of two months’ duration, declined as often as accepted'
+];
+
+const ECONOMIES = [
+  'the careful drying of fish on long racks above the beach',
+  'the export of small, well-made lamps that burn fragrant oils',
+  'the cultivation of a deep blue dye reserved for ceremonial cloth',
+  'the building of small boats that need no caulking',
+  'the harvest of a mountain salt that arrives in pale pink crystals',
+  'a precise calendar of festivals attended by traders from three coasts',
+  'the slow weaving of carpets whose patterns record local genealogies',
+  'a market in honey from twelve named hives, each with a famous flavor',
+  'the binding of books whose spines are stitched and never glued'
+];
+
+const CUSTOMS = [
+  'no door in the country may be locked between dusk and the second watch of night',
+  'children are given two names — one chosen at birth, one chosen by themselves at twelve',
+  'a death is mourned with silence for one day and song for seven',
+  'travelers are owed a bowl of soup and the answer to one question, no matter the hour',
+  'all houses are repainted every third spring, in colors chosen by the eldest member',
+  'arguments are settled by walking together to a designated tree and back',
+  'the year ends not at midwinter but at the first hatching of swallows',
+  'a guest who praises a possession is given it, unless they refuse three times',
+  'no two streets in any town share a name, even when this becomes inconvenient',
+  'the dead are buried with a small clay bowl, said to be for the journey'
+];
+
+const PECULIARITIES = [
+  'It is widely believed that the rain here arrives in a particular order, and the order has names.',
+  'There is a stone in the central square that no one in living memory has been able to move, though no one has reason to.',
+  'The country produces no maps of itself; one must be drawn for you, by hand, on the day of your arrival.',
+  'Bells throughout the land are tuned to a single note; the country is said to ring like one instrument when struck.',
+  'It is considered improper, though not illegal, to point.',
+  'A particular evening light is given its own word, and no other word is used during the half-hour it lasts.',
+  'There is exactly one library, and its hours are determined each morning by a coin toss observed by two witnesses.',
+  'No clock in the country shows the same time, and yet appointments are kept with great accuracy.'
+];
+
+const CREATURE_BASES = [
+  { kind: 'a small, four-legged grazer', body: 'with a coat of overlapping pale plates', habit: 'browsing the moss between stones', sound: 'a low double whistle at dusk' },
+  { kind: 'a long-necked wading bird', body: 'iridescent in some lights and grey in others', habit: 'standing alone in shallow water for hours', sound: 'a single, soft cough at sunrise' },
+  { kind: 'a burrowing rodent', body: 'no larger than a thumb, with prominent black eyes', habit: 'gathering seeds in spiral patterns around its hole', sound: 'almost no sound at all' },
+  { kind: 'a long, slow fish', body: 'silver with seven dark bars along the flank', habit: 'returning to the same pool each year to lay its eggs', sound: 'a faint clicking when alarmed' },
+  { kind: 'a furred, climbing creature', body: 'about the size of a cat, with five-fingered hands', habit: 'opening fruit with surprising patience', sound: 'a tutting like a clock running down' },
+  { kind: 'a large, gentle insect', body: 'banded in green and copper, with translucent wings', habit: 'crossing the plains in long, slow processions', sound: 'a hum so low it is more felt than heard' },
+  { kind: 'a sea creature of uncertain class', body: 'pale, soft, and roughly the shape of an open hand', habit: 'rising at the new moon and never at any other time', sound: 'a sigh that may be only the tide' },
+  { kind: 'a small predator', body: 'with russet fur and a band of darker fur across the eyes', habit: 'leaving its kills carefully arranged', sound: 'a chittering laugh when watching from cover' }
+];
+
+const CREATURE_LORE = [
+  'It is considered a quiet kind of luck to see one before noon.',
+  'Children are told that the creature can count to seven and no further.',
+  'Some say a single one lives in every household, unseen, eating the dust.',
+  'A folk song attributes the invention of weaving to one of these.',
+  'It is hunted nowhere in the country, by a treaty so old no one remembers signing it.',
+  'Their numbers are reckoned each autumn by a single appointed observer, whose count is never disputed.',
+  'A pair of them is said to have, on one famous occasion, refused to leave the room of a dying king.',
+  'They are believed to dream the same dream as the people of the country, though no one has explained how this is known.'
+];
+
+const PROVERBS = [
+  'Even the river forgets its source.',
+  'A guest sees first what a host has stopped seeing.',
+  'Three quiet years make a friend; one loud hour can unmake one.',
+  'Salt knows where the wound is.',
+  'The patient hand carves twice.',
+  'What the morning will not say, the evening must.',
+  'A door does not know which side is inside.',
+  'Better the slow bridge than the fast ford.',
+  'A bell rung often is no longer heard.',
+  'A bowl held too tightly is the first to break.',
+  'What the hill teaches, the valley remembers.',
+  'A name said too often loses its weight.',
+  'The rain falls on the speaker and the listener alike.',
+  'He who counts the stars forgets to plant the field.',
+  'Old stones do not argue with the wind.',
+  'A guest’s silence is louder than a host’s word.',
+  'Two boats, one tide.',
+  'The road is longer than the map.'
+];
+
+const PROVERB_CONTEXTS = [
+  'Said when a wound reopens.',
+  'Spoken in cautious agreement.',
+  'Used to refuse, politely, a second time.',
+  'Quoted in the council, often by the eldest member.',
+  'Heard at weddings and at funerals both.',
+  'Often said by mothers to children who fidget.',
+  'Carved above the threshold of the south gate.',
+  'A reminder common among traders.',
+  'Said with a small smile, as a kindness.',
+  'Spoken to oneself, on returning home.',
+  'Said to mark the end of a difficult conversation.',
+  'Repeated by sailors at the turn of the tide.'
+];
+
+const GLOSSES = [
+  'sun', 'moon', 'wind', 'water', 'mountain', 'river', 'rain', 'morning',
+  'evening', 'friend', 'stranger', 'road', 'home', 'song', 'name', 'memory',
+  'bread', 'wine', 'salt', 'door', 'light', 'shadow', 'promise', 'gift',
+  'silence', 'beginning', 'ending', 'snow', 'fire', 'sea'
+];
+
+/* ---------- assemble entry ---------- */
+function generatePlace(seed) {
+  const rng = makeRng(seed);
+  const lang = makeLanguage(rng);
+  const name = placeName(rng, lang);
+  const epithet = pick(rng, EPITHETS);
+  const biome = pick(rng, BIOMES);
+  const terrain = buildTerrain(rng, biome);
+  const river = traceRiver(rng, terrain);
+  const settlements = pickSettlements(rng, terrain, river);
+  const mapSvg = renderMap(rng, terrain, river, settlements, name);
+
+  // description
+  const populationFigure = Math.round(range(rng, 1.2, 38) * 1000);
+  const popStr = populationFigure.toLocaleString('en-US');
+  const governance = pick(rng, GOVERNANCE);
+  const economy = pick(rng, ECONOMIES);
+  const customs = pickN(rng, CUSTOMS, 2);
+  const peculiar = pick(rng, PECULIARITIES);
+  const desc =
+    `${name} is a ${biome.name} of roughly ${popStr} inhabitants, ` +
+    `under ${governance}. The climate is ${biome.climate}, and the country lives chiefly by ${economy}. ` +
+    `Local custom holds that ${customs[0]}, and that ${customs[1]}. ${peculiar}`;
+
+  // lexicon
+  const glossSample = pickN(rng, GLOSSES, 7);
+  const lexicon = glossSample.map(g => ({ word: genWord(rng, lang), gloss: g }));
+  const pronunciation = 'pronounced approximately ' +
+    name.toLowerCase().replace(/[^a-z]/g, '').split('').map((c, i, arr) =>
+      'aeiou'.includes(c) ? c.toUpperCase() : c
+    ).join('') + ' — stress on the ' +
+    (chance(rng, 0.5) ? 'first' : (chance(rng, 0.5) ? 'second' : 'penultimate')) + ' syllable';
+
+  // proverb
+  const proverbWords = [];
+  const proverbLen = 3 + Math.floor(rng() * 3); // 3–5 words
+  for (let i = 0; i < proverbLen; i++) proverbWords.push(genWord(rng, lang));
+  const proverbNative = cap(proverbWords.join(' ')) + '.';
+  const proverbEnglish = pick(rng, PROVERBS);
+  const proverbContext = pick(rng, PROVERB_CONTEXTS);
+
+  // bestiary
+  const cb = pick(rng, CREATURE_BASES);
+  const creatureName = cap(genWord(rng, lang));
+  const lore = pick(rng, CREATURE_LORE);
+  const bestiary =
+    `<span class="creature-name">${creatureName}</span>. ${cap(cb.kind)}, ${cb.body}, known for ${cb.habit}. ` +
+    `Its call is ${cb.sound}. ${lore}`;
+
+  // facts
+  const facts = [
+    ['terrain', biome.name],
+    ['flora', biome.flora],
+    ['fauna', biome.fauna],
+    ['language', `of the ${lang.style} family`]
+  ];
+
+  return { name, epithet, mapSvg, desc, facts, lexicon, pronunciation, bestiary, creatureName,
+           proverbNative, proverbEnglish, proverbContext };
+}
+
+/* ---------- rendering ---------- */
+function render(seed) {
+  const place = generatePlace(seed);
+  const placeNumber = entryCount(seed);
+  const el = document.getElementById('entry');
+  el.innerHTML = `
+    <div class="place-no">Entry No. ${placeNumber}</div>
+    <h2>${place.name}</h2>
+    <div class="epithet">${place.epithet}</div>
+    <div class="map-frame">${place.mapSvg}</div>
+    <div class="map-caption">a sketch from the south road</div>
+    <p class="description">${place.desc}</p>
+    <div class="facts">
+      ${place.facts.map(([k, v]) => `<div class="fact"><span class="k">${k}</span>${v}</div>`).join('')}
+    </div>
+    <div class="ornament">&sect; &sect; &sect;</div>
+    <div class="section-head">a fragment of the language</div>
+    <div class="pronunciation">${place.pronunciation}</div>
+    <div class="lexicon">
+      ${place.lexicon.map(l => `<div class="word">${l.word}</div><div class="gloss">${l.gloss}</div>`).join('')}
+    </div>
+    <div class="ornament">&sect; &sect; &sect;</div>
+    <div class="section-head">from the country bestiary</div>
+    <div class="bestiary">${place.bestiary}</div>
+    <div class="ornament">&sect; &sect; &sect;</div>
+    <div class="section-head">a saying of the country</div>
+    <div class="proverb">
+      <div class="native">${place.proverbNative}</div>
+      <div class="gloss">${place.proverbEnglish}</div>
+      <div class="ctx">${place.proverbContext}</div>
+    </div>
+  `;
+  document.getElementById('seed-text').textContent = seed;
+  rememberVisit(seed, place.name);
+  renderArchive();
+}
+
+/* ---------- persistence ---------- */
+const ARCHIVE_KEY = 'elsewhere.visited.v1';
+function loadArchive() {
+  try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveArchive(a) {
+  try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(a)); } catch {}
+}
+function rememberVisit(seed, name) {
+  const a = loadArchive();
+  if (a.find(x => x.seed === seed)) return;
+  a.unshift({ seed, name, t: Date.now() });
+  while (a.length > 12) a.pop();
+  saveArchive(a);
+}
+function entryCount(currentSeed) {
+  const a = loadArchive();
+  const idx = a.findIndex(x => x.seed === currentSeed);
+  if (idx >= 0) return a.length - idx;
+  return a.length + 1;
+}
+function renderArchive() {
+  const a = loadArchive();
+  const el = document.getElementById('visited');
+  if (!a.length) { el.textContent = ''; return; }
+  el.innerHTML = a.map(x => `<a href="#${encodeURIComponent(x.seed)}">${x.name}</a>`).join(' &middot; ');
+}
+
+/* ---------- seed handling ---------- */
+function randomSeed() {
+  // human-pronounceable seed: 3 short syllables
+  const rng = mulberry32(Date.now() & 0xffffffff);
+  const lang = PHONEME_POOLS.flowing;
+  let s = '';
+  for (let i = 0; i < 3; i++) {
+    s += pick(rng, lang.C) + pick(rng, lang.V);
+  }
+  return s;
+}
+
+function currentSeed() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  return h || randomSeed();
+}
+
+function go(seed) {
+  if (location.hash.replace(/^#/, '') !== encodeURIComponent(seed)) {
+    location.hash = encodeURIComponent(seed);
+    return; // hashchange will re-render
+  }
+  render(seed);
+}
+
+document.getElementById('btn-new').addEventListener('click', () => go(randomSeed()));
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    const btn = document.getElementById('btn-copy');
+    const orig = btn.textContent;
+    btn.textContent = 'copied';
+    setTimeout(() => btn.textContent = orig, 1200);
+  } catch {
+    prompt('Copy this link:', location.href);
+  }
+});
+window.addEventListener('hashchange', () => render(currentSeed()));
+
+render(currentSeed());
+if (!location.hash) location.hash = encodeURIComponent(currentSeed());
+</script>
+</body>
+</html>
